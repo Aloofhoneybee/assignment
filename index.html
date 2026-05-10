@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC 402 – Calculator Compiler</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-gray-900 font-mono p-8 max-w-3xl mx-auto">
+
+  <h1 class="text-2xl font-bold mb-1">Calculator Compiler</h1>
+  <p class="text-sm text-gray-500 mb-6">CSC 402 — Lexical Analysis → Parsing → Evaluation</p>
+
+  <!-- Input -->
+  <div class="flex gap-2 mb-4">
+    <input id="exprInput" type="text" placeholder="e.g. 5 + 3 * 2"
+      class="flex-1 border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-gray-600" />
+    <button onclick="compile()"
+      class="bg-gray-900 text-white text-sm px-4 py-2 rounded hover:bg-gray-700">
+      Compile
+    </button>
+  </div>
+
+  <!-- Example buttons -->
+  <div class="flex gap-2 mb-8 text-sm">
+    <span class="text-gray-400">Try:</span>
+    <button onclick="loadExample('5 + 3 * 2')" class="underline text-gray-600 hover:text-gray-900">5 + 3 * 2</button>
+    <button onclick="loadExample('(4 + 6) / 2')" class="underline text-gray-600 hover:text-gray-900">(4 + 6) / 2</button>
+    <button onclick="loadExample('7 - 2 + 4')" class="underline text-gray-600 hover:text-gray-900">7 - 2 + 4</button>
+  </div>
+
+  <!-- Lexemes -->
+  <div class="mb-6">
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Lexemes</p>
+    <div id="lexemesOut" class="text-sm text-gray-400 italic">No input yet</div>
+  </div>
+
+  <!-- Tokens -->
+  <div class="mb-6">
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Tokens</p>
+    <div id="tokensOut" class="text-sm text-gray-400 italic">No input yet</div>
+  </div>
+
+  <!-- Parse Tree -->
+  <div class="mb-6">
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Parse Tree</p>
+    <div id="treeOut" class="text-sm text-gray-400 italic">No input yet</div>
+  </div>
+
+  <!-- Result -->
+  <div class="mb-6">
+    <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Result</p>
+    <div id="resultOut" class="text-sm text-gray-400 italic">No input yet</div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
